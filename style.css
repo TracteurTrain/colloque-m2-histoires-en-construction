@@ -184,7 +184,7 @@ h1, h2, h3, h4 {
 
   overflow: visible;
 }
-.construction text { font-family: var(--police-titre); font-size: 280px; }
+.construction text { font-family: var(--police-titre); font-size: 240px; }
 @media (max-width: 48rem) {
 
     .construction text {
