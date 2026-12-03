@@ -60,7 +60,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--zone-titre);
   background-color: var(--fond);
-  background-image: url("../images/paper.webp");   /* texture posée sur la couleur de fond */
+  background-image: url("images/paper.webp");   /* texture posée sur la couleur de fond */
   background-size: cover;
   background-attachment: fixed;
   background-blend-mode: var(--papier-fusion);
@@ -265,7 +265,7 @@ h1, h2, h3, h4 {
   right: 0;
   height: calc(var(--zone-titre) - 0rem);
   background-color: var(--fond);
-  background-image: url("../images/paper.webp");
+  background-image: url("images/paper.webp");
   background-size: cover;
   background-blend-mode: var(--papier-fusion);
   z-index: 50;
