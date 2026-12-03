@@ -27,7 +27,7 @@
   --encre: #14141f;            /* texte courant sur les panneaux clairs */
   --papier-fusion: multiply;   /* essayer soft-light ou overlay si la texture est claire */
   --arrondi: .6rem;
-  --police-titre: "Oswald", sans-serif;
+  --police-titre: "Anton", sans-serif;
   --police-texte: "Cormorant Garamond", serif;
   
    /* Réglages de la mise en page */
