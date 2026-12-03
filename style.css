@@ -27,10 +27,10 @@
   --encre: #14141f;            /* texte courant sur les panneaux clairs */
   --papier-fusion: multiply;   /* essayer soft-light ou overlay si la texture est claire */
   --arrondi: .6rem;
-  --police-titre: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  --police-texte: Georgia, "Times New Roman", serif;
-
-  /* Réglages de la mise en page */
+  --police-titre: "Oswald", sans-serif;
+  --police-texte: "Cormorant Garamond", serif;
+  
+   /* Réglages de la mise en page */
   --colonne-max: 30rem;        /* largeur de la colonne centrale (ordinateur) */
   --echelle-min: .45;          /* taille minimale du titre (1 = taille de départ) */
   --zone-titre: 9rem;          /* place réservée au titre rétréci en haut */
