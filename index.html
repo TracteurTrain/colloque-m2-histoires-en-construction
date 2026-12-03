@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr" data-palette="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Histoire en Construction – Colloque M2 Histoire, Civilisations, Patrimoine</title>
+  <meta name="description" content="Colloque des M2 Histoire, Civilisations, Patrimoine, du 6 au 8 janvier 2027 à l’Université Toulouse – Jean Jaurès.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="lien-evitement" href="#programme">Aller au programme</a>
+
+  <!-- ========== CALQUES FIXES (le décor) ==========
+       Ordre des plans, de l'arrière vers l'avant (z-index dans le CSS) :
+       Babel (1) → CONSTRUCTION (2) → contenu de la page (40) → ouvriers (50)
+       → titre (58) → organisateur (59) → logos (60) -->
+
+  <div class="babel-area calque">
+    <div class="babel teinte teinte--babel"><img src="images/babel.webp" alt=""></div>
+  </div>
+
+  <!-- Le mot est répété par le JavaScript pour remplir tout l'écran -->
+  <div class="title-construction-area calque">
+    <div class="construction-track" data-defilement="0.4">
+      <svg class="construction" viewBox="0 0 1000 260" aria-hidden="true">
+        <text x="0" y="256" textLength="1000" lengthAdjust="spacingAndGlyphs">CONSTRUCTION</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="worker-area calque">
+    <img class="worker" src="images/ouvrier.webp" alt="">
+  </div>
+
+
+  <!-- ========== PAGE (colonne centrale) ========== -->
+  <div class="page">
+
+    <!-- Logos et organisateur : défilent avec la page et disparaissent -->
+    <div id="logos" class="logos">
+      <span class="masque masque--logo masque--ut2j"><img src="images/ut2j-mono.svg" alt="Université Toulouse – Jean Jaurès"></span>
+      <span class="masque masque--logo masque--framespa"><img src="images/framespa-mono.svg" alt="FRAMESPA"></span>
+      <span class="masque masque--logo masque--plh"><img src="images/plh-mono.svg" alt="PLH"></span>
+    </div>
+
+    <p class="organizer">Colloque M2 – Histoire, Civilisations, Patrimoine</p>
+
+    <!-- Titre : reste en haut de l'écran et rétrécit au défilement -->
+    <div class="top-mask" aria-hidden="true"></div>
+    <div class="title-area">
+      <h1 class="title">
+        <span class="masque masque--titre"><img src="images/titre-histoires-en.svg" alt="Histoire en Construction"></span>
+      </h1>
+    </div>
+
+    <main>
+
+      <!-- 1. ACCUEIL (palette 1) -->
+      <section id="accueil" class="accueil" data-palette="1">
+        <p class="accueil__date">6 - 8 janvier 2027</p>
+        <a class="bouton" href="#programme">Voir le programme</a>
+      </section>
+
+      <!-- 2. INFOS PRATIQUES (palette 2) -->
+      <section id="infos" class="section" data-palette="2">
+        <h2>Infos pratiques</h2>
+        <dl class="infos">
+          <div class="panneau">
+            <dt>Dates</dt>
+            <dd>Du mercredi 6 janvier au vendredi 8 janvier 2027</dd>
+          </div>
+          <div class="panneau">
+            <dt>Horaires</dt>
+            <!-- À confirmer -->
+            <dd>9h - 17h (Accueil 8h45 - 9h)<br>Détail jour par jour dans le programme</dd>
+          </div>
+          <div class="panneau">
+            <dt>Lieu</dt>
+            <!-- À confirmer -->
+            <dd class="jour">Mercredi 6 janvier</dd>
+            <dd>Archives Municipales de Toulouse - 2 Rue des Archives 31500 Toulouse</dd>
+            <dd class="jour">Jeudi 7 janvier</dd>
+            <dd>Musée des Arts Précieux Paul Dupuy - 13 Rue de la Pleau 31000 Toulouse</dd>
+            <dd class="jour">Vendredi 8 janvier</dd>
+            <dd>IUT Blagnac - 1 Place George Brassens 31700 Blagnac (En attente de confirmation)</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 3. PROGRAMME (palettes 3, 4 et 5 : un jour = une palette) -->
+      <section class="jour section" id="programme" data-palette="3">
+        <div class="contenu">
+          <h2>Programme</h2>
+          <nav class="jours-liens" aria-label="Accès rapide aux jours">
+            <div class="button-area">
+              <a class="bouton" href="#mercredi">Mercredi 6 janvier</a>
+            </div>
+            <div class="button-area">
+              <a class="bouton" href="#jeudi">Jeudi 7 janvier</a>
+            </div>
+            <div class="button-area">
+              <a class="bouton" href="#vendredi">Vendredi 8 janvier</a>
+            </div>
+          </nav>
+          <h3 class="jour__titre" id="mercredi">Mercredi 6 janvier</h3>
+          <p class="plage">Matin : 8h45 – 12h00</p>
+          <article class="atelier atelier--cadre panneau">
+            <h4 class="atelier__titre">Introduction générale</h4>
+            <p class="atelier__president">Loélia FERREIRA, Marie-Hélène SELPA LOKONGO</p>
+          </article>
+          <article class="atelier panneau" id="atelier-1">
+            <header>
+              <h4 class="atelier__titre"><span class="atelier__numero">Atelier 1</span> Usages et imaginaires politiques et sociaux</h4>
+              <p class="atelier__president">Présidente de séance : Isaline LEFEBVRE</p>
+            </header>
+            <ul class="communications">
+              <li class="communication">
+                <p class="communication__auteur">Pauline SALVADOR</p>
+                <p class="communication__titre">Les fêtes directoriales dans l’Aude : l’exemple des fêtes de la liberté de l’an VI dans la commune d’Azille.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Elie ABI ANTOUN</p>
+                <p class="communication__titre">Observer, relier et contrôler : les usages politiques de l’aviation au Levant sous le mandat français (1920-1943).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Lacina KONE</p>
+                <p class="communication__titre">Les incidents de Côte d’Ivoire (1949-1950) et leur traitement au Parlement.</p>
+              </li>
+              <li class="pause"><span class="pause__heure">10h30</span> Pause</li>
+              <li class="communication">
+                <p class="communication__auteur">Eloïse BOQUET</p>
+                <p class="communication__titre">Scénariser la puissance nationale : la militarisation de l’imaginaire aérien sous les caméras de Pathé Frères et Alfred Machin (1914-1918).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Arthur PRUVOST</p>
+                <p class="communication__titre">Construire un mythe militaire : l’imaginaire médiatique du bombardier Boeing B-17 et ses épreuves (1935-1945).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Sarah BABIN</p>
+                <p class="communication__titre">Le retour des femmes publiques : l’utilisation des images (caricatures ?) dans le mouvement d’occupation des églises par les prostituées en juin 1975.</p>
+              </li>
+            </ul>
+          </article>
+          <div class="separateur">
+            <p>Pause méridienne</p>
+            <p class="plage">Après-midi : 13h30 – 17h00</p>
+          </div>
+          <article class="atelier panneau" id="atelier-2">
+            <header>
+              <h4 class="atelier__titre"><span class="atelier__numero">Atelier 2</span> Construire un discours</h4>
+              <p class="atelier__president">Président de séance : Bastien CRABÉ</p>
+            </header>
+            <ul class="communications">
+              <li class="communication">
+                <p class="communication__auteur">Illana GAUTHIER</p>
+                <p class="communication__titre">La masculinité écrite par elle-même, au travers de deux films de Jean-Luc Godard : À bout de souffle 1960 et Le Mépris 1963.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Titouan VILLARD</p>
+                <p class="communication__titre">L’histoire au service de la légitimité politique : les privilèges et pouvoirs des capitouls face au parlement et à la réforme des municipalités (1763-1778).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Louise JUGE-CASSAGNAC</p>
+                <p class="communication__titre">Faire de la défaite une victoire: l’écriture vichyste du passé gaulois, d’Alésia à l’armistice de 1940.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Fanny FERNANDES</p>
+                <p class="communication__titre">Titre à venir</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Thomas JUAREZ</p>
+                <p class="communication__titre">Un système médiatique qui fait ses preuves : la presse catholique derrière la victoire de la C.E.D.A (1933).</p>
+              </li>
+              <li class="pause"><span class="pause__heure">15h15</span> Pause</li>
+              <li class="communication">
+                <p class="communication__auteur">Loelia FERREIRA</p>
+                <p class="communication__titre">Une culture commune de l’Ordre public ? Étude de la presse sur le cas de Doña Mencía (1931 - 1936).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Tina ZAHARIA</p>
+                <p class="communication__titre">Construire la figure de l’ennemi intérieur: les discours autour du cas de Salvador Puig Antich (1973-1974).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Josefa Mesa HINOJOSA</p>
+                <p class="communication__titre">La « Transition » en débat cinquante ans plus tard. L’évolution du récit historique à travers La Transición (1995) et La conquista de la democracia (2025).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Maélis GALLEE</p>
+                <p class="communication__titre">Témoigner des camps de concentration dans l’immédiat d’après-guerre entre nécessité et limites à travers le récit d’Olga Lengyel.</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="jour section" data-palette="4">
+        <div class="contenu">
+          <h3 class="jour__titre" id="jeudi">Jeudi 7 janvier</h3>
+          <p class="plage">Matin : 9h00 – 12h30</p>
+          <article class="atelier panneau" id="atelier-3">
+            <header>
+              <h4 class="atelier__titre"><span class="atelier__numero">Atelier 3</span> Surveiller et réprimer</h4>
+              <p class="atelier__president">Président de séance : Titouan VILLARD</p>
+            </header>
+            <ul class="communications">
+              <li class="communication">
+                <p class="communication__auteur">DOUIN Anna</p>
+                <p class="communication__titre">Une “entreprise” de la répression : Manuel Contreras, la DINA et l’exportation des savoir-faire répressifs (1973-1977).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Mattias BRAY</p>
+                <p class="communication__titre">Légiférer en province, entre volonté de la Convention nationale et réalités locales : la loi du 21 mars 1793 à Toulouse.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Axel ROSSI-PISTOUILLÉ</p>
+                <p class="communication__titre">« On fut obligé d’enlever la guillotine du milieu de la place où le peuple avait demandé qu’elle demeurât ». Exercer la justice pénale à Agen pendant la « terreur » entre idéal et réalité (1793-1794).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Mael COQUELET</p>
+                <p class="communication__titre">Surveiller, contrôler, réprimer : l’encadrement des ouvriers du bassin houiller aveyronnais dans les premiers temps du régime de Vichy, 1940-1942.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Mathilde FAUVEL</p>
+                <p class="communication__titre">« Les apparences de sa grossesse étoient frappantes ». Pratiques de surveillance et de répression des corps féminins avec l’exemple des affaires d’infanticide dans le département du Lot durant le Consulat et l’Empire (1799-1815).</p>
+              </li>
+              <li class="pause"><span class="pause__heure">10h45</span> Pause</li>
+            </ul>
+          </article>
+          <article class="atelier panneau" id="atelier-4">
+            <header>
+              <h4 class="atelier__titre"><span class="atelier__numero">Atelier 4</span> Communautés et appartenances</h4>
+              <p class="atelier__president">Présidente de séance : Anna DOUIN</p>
+            </header>
+            <ul class="communications">
+              <li class="communication">
+                <p class="communication__auteur">Isaline LEFEBVRE</p>
+                <p class="communication__titre">Qui sont mes amis ? La frontière entre amitié et intérêt personnel dans la très haute noblesse française du XVIIIe siècle à travers la correspondance de la duchesse douairière d’Orléans.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Malena TISSERAND GALLEGOSE</p>
+                <p class="communication__titre">Le mécénat musical féminin : le cas de l’Orchestre Symphonique de Mexico (1928-1949).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Léa MORANSAIS</p>
+                <p class="communication__titre">Le rôle des femmes au sein des spectacles dans la société parisienne de l’entre-deux-guerres.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Zoé CAZAUX</p>
+                <p class="communication__titre">Les passagères dans les avions une “super élite sociale” : les vêtements comme révélateurs d’appartenances durant l’entre deux guerres.</p>
+              </li>
+            </ul>
+          </article>
+          <div class="separateur">
+            <p>Pause méridienne</p>
+            <p class="plage">Après-midi : 13h45 – 17h00</p>
+          </div>
+          <article class="atelier panneau atelier--suite">
+            <header>
+              <h4 class="atelier__titre"><span class="atelier__numero">Atelier 4 (suite)</span> Communautés et appartenances</h4>
+            </header>
+            <ul class="communications">
+              <li class="communication">
+                <p class="communication__auteur">Timo VACONSIN</p>
+                <p class="communication__titre">Les ailes de l’Automobile Club de France, examiner les relations entre l’ACF et l’AéCF (1898-1914).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Emanuela ALIZOTI</p>
+                <p class="communication__titre">La diaspora Albanaise aux États-Unis comme laboratoire politique du mouvement national albanais (1905-1912).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Thomas COLLIN</p>
+                <p class="communication__titre">Les violences interconfessionnelles dans le Midi au XVIIe siècle : L’affaire Faure à Saverdun.</p>
+              </li>
+              <li class="pause"><span class="pause__heure">15h00</span> Pause</li>
+            </ul>
+          </article>
+          <article class="atelier panneau" id="atelier-5">
+            <header>
+              <h4 class="atelier__titre"><span class="atelier__numero">Atelier 5</span> Construire un territoire</h4>
+              <p class="atelier__president">Présidente de séance : Malena TISSERAND GALLEGOS</p>
+            </header>
+            <ul class="communications">
+              <li class="communication">
+                <p class="communication__auteur">Malorie BONNESSERRE</p>
+                <p class="communication__titre">Réorganiser l’Europe après la guerre : de l’ordre espéré de 1919 aux désillusions et espoirs des années 1920 dans L’Europe Nouvelle.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Loïc OUSSET</p>
+                <p class="communication__titre">Gouverner la montagne en pays des frontières : communauté rurale et pouvoir dans le Couseran au XVIIe siècle.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Rodrigue JOLLY</p>
+                <p class="communication__titre">Entre deux eaux : droits et usages de la ressource en eau dans les modes de productions de la vallée de Massat au XVIIIe siècle.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Célia MINUZZO</p>
+                <p class="communication__titre">Les débats d’un échec. La navigation Albi-Gaillac au XVIIIe siècle. (1615 - 1789).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Benjamin TRACOU</p>
+                <p class="communication__titre">Se déplacer en ville à la Belle Époque, les contraventions albigeoises entre 1880 et 1914.</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="jour section" data-palette="5">
+        <div class="contenu">
+          <h3 class="jour__titre" id="vendredi">Vendredi 8 janvier</h3>
+          <p class="plage">Matin : 9h15 – 12h45</p>
+          <article class="atelier panneau" id="atelier-6">
+            <header>
+              <h4 class="atelier__titre"><span class="atelier__numero">Atelier 6</span> Subir et résister</h4>
+              <p class="atelier__president">Président.e.s de séance : Matthias BRAY, Eve BRENOT</p>
+            </header>
+            <ul class="communications">
+              <li class="communication">
+                <p class="communication__auteur">Bastien CRABÉ</p>
+                <p class="communication__titre">Un havre de paix devenu lieu d’affrontements. L’abbaye Sainte-Marie-du-Désert, perquisitionnée par la Gestapo durant l’attaque du maquis de Thil (31 juillet - 2 août 1944).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Ivanie MARCELINO</p>
+                <p class="communication__titre">Fidèles au roi, fidèles à Dieu ? Les Caumont-La Force face à la conversion forcée après la Révocation de l’édit de Nantes.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Mika SIEURAC</p>
+                <p class="communication__titre">Qui prime ? La loi ou la foi ? Relation fraternelle à la suite de l’édit de Fontainebleau.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Léa COLLIGNON</p>
+                <p class="communication__titre">Médailles en eaux troubles : Paul Lucas face au corsaire français Joseph Brémond (1708-1709).</p>
+              </li>
+              <li class="pause"><span class="pause__heure">10h45</span> Pause</li>
+              <li class="communication">
+                <p class="communication__auteur">Quentin OULMIERE</p>
+                <p class="communication__titre">Les collaboratrices tarnaises, des victimes passives face aux attaques de la Résistance ? (janvier 1944 – août 1944).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Angèle BIOT</p>
+                <p class="communication__titre">Le consentement, une question d’aujourd’hui ? Victimes de violences sexuelles et justice municipale (Toulouse, XVIIIe siècle)</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Fanlou ROGEZ</p>
+                <p class="communication__titre">Mariette Saint-Sernin : la construction de la figure de la victime dans une procédure pour violences conjugales (Toulouse, 1785)</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Marie-Hélène SELPA LOKONGO</p>
+                <p class="communication__titre">Naître de la guerre : postmémoire, corps féminins et transmission du traumatisme en République démocratique du Congo (1996 à nos jours).</p>
+              </li>
+            </ul>
+          </article>
+          <div class="separateur">
+            <p>Pause méridienne</p>
+            <p class="plage">Après-midi : 14h00 – 17h00</p>
+          </div>
+          <article class="atelier panneau" id="atelier-7">
+            <header>
+              <h4 class="atelier__titre"><span class="atelier__numero">Atelier 7</span> Construire les solidarités</h4>
+              <p class="atelier__president">Présidentes de séances : Ivanie MARCELINO, Angèle BIOT</p>
+            </header>
+            <ul class="communications">
+              <li class="communication">
+                <p class="communication__auteur">Eve BRÉNOT</p>
+                <p class="communication__titre">Une charité inconditionnelle ? L’attribution de l’aide auprès des réfugiées huguenotes par l’Église wallonne d’Amsterdam (1725).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Joël LEMORTON</p>
+                <p class="communication__titre">L’aviateur au secours du Poilu : l’apport des forces aériennes dans la bataille de la Somme en 1916.</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Clément BONNEFONT</p>
+                <p class="communication__titre">Quand le secret fait société : la franc-maçonnerie toulousaine sous le Consulat et le Premier Empire (1799-1815).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Jeanne ENOT</p>
+                <p class="communication__titre">Solidarité ouvrière et sécurité au travail : l’instauration des délégués mineurs dans la gestion du risque à la Société des Mines de Carmaux (1890-1898).</p>
+              </li>
+              <li class="pause"><span class="pause__heure">15h30</span> Pause</li>
+              <li class="communication">
+                <p class="communication__auteur">Matéo BRION</p>
+                <p class="communication__titre">Les premiers pas de la sécurité collective : l’idéal de la société des nations à l’épreuve des intérêts nationaux et des tensions diplomatiques (1920-1922).</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Sidoine JANIERE</p>
+                <p class="communication__titre">Des solidarités internationalistes en tension : communistes français et militants anticoloniaux indochinois à Marseille (1927-1938)</p>
+              </li>
+              <li class="communication">
+                <p class="communication__auteur">Rudy STAINTON</p>
+                <p class="communication__titre">Les guerres d’ex-Yougoslavie : l’armée espagnole à l’épreuve des opérations internationales (1992-2009).</p>
+              </li>
+            </ul>
+          </article>
+          <article class="atelier atelier--cadre panneau">
+            <h4 class="atelier__titre">Conclusion générale</h4>
+            <p class="atelier__president">Zoé CAZAUX, Emanuela ALIZOTI</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. ORGANISATION (palette 6) -->
+      <section id="organisation" class="section" data-palette="6">
+        <h2>Organisation</h2>
+        <p>Colloque organisé par les étudiants du M2 Histoire, Civilisations, Patrimoine de l'Université Toulouse 2 Jean Jaurès, sous la supervision de :</p>
+        <p>Natacha Laurent et Patrice Poujade</p>
+        <p>Avec le soutien de :</p>
+        <div class="logos logos--bas">
+          <span class="masque masque--logo masque--ut2j"><img src="images/ut2j-mono.svg" alt="Université Toulouse – Jean Jaurès"></span>
+          <span class="masque masque--logo masque--framespa"><img src="images/framespa-mono.svg" alt="FRAMESPA"></span>
+          <span class="masque masque--logo masque--plh"><img src="images/plh-mono.svg" alt="PLH"></span>
+        </div>
+      </section>
+
+      <!-- 5. CONTACT (palette 6) -->
+      <section id="contact" class="section" data-palette="6">
+        <h2>Contact</h2>
+        <!-- Remplacer par l’adresse réelle -->
+         <div class="button-area">
+          <a class="bouton" href="mailto:timo.vaconsin@etu.univ-tlse2.fr">timo.vaconsin@etu.univ-tlse2.fr</a>
+         </div>
+      </section>
+
+    </main>
+
+    <footer class="pied">
+      <p>Colloque M2 - Histoire, Civilisations, Patrimoine - Université Toulouse - Jean Jaurès</p>
+      <p class="signature">© 2026 Timo Vaconsin</p>
+    </footer>
+
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

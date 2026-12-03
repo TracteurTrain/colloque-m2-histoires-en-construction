@@ -1,0 +1,426 @@
+/* ==========================================================
+   Histoire en Construction – feuille de style
+   1. Palettes   2. Base   3. Éléments recolorables
+   4. Calques fixes (décor)   5. Effet miroir (ordinateur)
+   6. Page : logos, organisateur, titre   7. Sections
+   8. Programme   9. Pied de page   10. Accessibilité
+   ========================================================== */
+
+
+/* ---------- 1. PALETTES ----------
+   Cycle de six palettes, comme les six affiches : le fond prend la
+   couleur n, le texte la couleur n-1. --fond, --texte et --lettres
+   sont déclarées avec @property pour que leurs changements soient animés. */
+@property --fond    { syntax: "<color>"; inherits: true; initial-value: #c8ff00; }
+@property --texte   { syntax: "<color>"; inherits: true; initial-value: #00a05c; }
+@property --lettres { syntax: "<color>"; inherits: true; initial-value: #3a3a3a; }
+
+:root {
+  /* Les six couleurs des affiches (valeurs approximatives : à ajuster) */
+  --citron:    #c8ff00;
+  --orange:    #e8700a;
+  --bleu:      #0a0a8c;
+  --rose:      #d8006c;
+  --turquoise: #88f0e0;
+  --vert:      #00a05c;
+
+  --encre: #14141f;            /* texte courant sur les panneaux clairs */
+  --papier-fusion: multiply;   /* essayer soft-light ou overlay si la texture est claire */
+  --arrondi: .6rem;
+  --police-titre: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --police-texte: Georgia, "Times New Roman", serif;
+
+  /* Réglages de la mise en page */
+  --colonne-max: 30rem;        /* largeur de la colonne centrale (ordinateur) */
+  --echelle-min: .45;          /* taille minimale du titre (1 = taille de départ) */
+  --zone-titre: 9rem;          /* place réservée au titre rétréci en haut */
+  --construction-arret: 0vh;
+  --construction-depart: 90%;
+  --opacite-lettres: .55;      /* transparence du mot CONSTRUCTION */
+
+  /* Palette 1 (par défaut) */
+  --fond: var(--citron);
+  --texte: var(--vert);
+  --lettres: #3a3a3a;
+  transition: --fond .9s ease, --texte .9s ease, --lettres .9s ease;
+}
+
+/* Le JavaScript change data-palette selon la section affichée */
+html[data-palette="2"] { --fond: var(--orange);    --texte: var(--citron);    --lettres: #3a3a3a; }
+html[data-palette="3"] { --fond: var(--bleu);      --texte: var(--orange);    --lettres: #ececec; }
+html[data-palette="4"] { --fond: var(--rose);      --texte: var(--bleu);      --lettres: #ececec; }
+html[data-palette="5"] { --fond: var(--turquoise); --texte: var(--rose);      --lettres: #3a3a3a; }
+html[data-palette="6"] { --fond: var(--vert);      --texte: var(--turquoise); --lettres: #f4f4f4; }
+
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--zone-titre);
+  background-color: var(--fond);
+  background-image: url("../images/paper.webp");   /* texture posée sur la couleur de fond */
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: var(--papier-fusion);
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texte);
+}
+
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.button-area {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.bouton {
+  display: inline-block;
+  padding: .7rem 1.4rem;
+  min-width: 60%;
+  text-align: center;
+  border: 2px solid var(--texte);
+  border-radius: var(--arrondi);
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+  box-shadow: inset 0 0 10px 2px var(--texte);
+  backdrop-filter: blur(2px);
+}
+.bouton:hover,
+.bouton:focus-visible { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+
+
+/* ---------- 3. ÉLÉMENTS RECOLORABLES ----------
+   .masque : forme d'une seule couleur (logos, titre). Le SVG sert de masque,
+             la couleur vient de --texte. L'<img> reste invisible : elle donne
+             la taille et le texte alternatif.
+   .teinte : pareil, mais l'image en niveaux de gris est posée par-dessus
+             en « multiply » pour garder les détails. */
+.masque, .teinte {
+  background: var(--texte);
+  -webkit-mask: var(--masque) center / 100% 100% no-repeat;
+          mask: var(--masque) center / 100% 100% no-repeat;
+}
+.masque img { display: block; opacity: 0; }
+
+.teinte { isolation: isolate; }
+.teinte img { display: block; width: 100%; mix-blend-mode: multiply; }
+
+.masque--framespa { --masque: url("../images/framespa-mono.svg"); }
+.masque--ut2j     { --masque: url("../images/ut2j-mono.svg"); }
+.masque--plh      { --masque: url("../images/plh-mono.svg"); }
+.masque--titre    { --masque: url("../images/titre-histoires-en.svg"); display: block; }
+.masque--titre img { width: 100%; }
+.teinte--babel    { --masque: url("../images/babel.webp"); }
+
+.masque--logo { display: inline-block; }
+.masque--logo img { height: 2.2rem; width: auto; max-width: none; }
+
+
+/* ---------- 4. CALQUES FIXES (le décor) ----------
+   Ces calques restent à l'écran pendant le défilement. Ils ont la largeur
+   de la colonne centrale (--l) et sont centrés. */
+.calque {
+  position: fixed;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: var(--l, min(100%, var(--colonne-max)));
+  pointer-events: none;
+}
+
+/* Tour de Babel : collée en bas, tout au fond */
+.babel-area {
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  max-height: 55svh;
+  overflow: hidden;
+}
+.babel { flex: none; width: 100%; }
+
+/* CONSTRUCTION : le mot est répété, la piste défile (voir main.js) */
+.title-construction-area {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 51;
+  overflow: hidden;
+}
+
+.construction-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  transform: translateY(30vh);
+}
+
+.construction {
+  display: block;
+  width: 100%;
+  margin-top: 0;
+
+  fill: var(--lettres);
+  fill-opacity: var(--opacite-lettres);
+
+  overflow: visible;
+}
+.construction text { font-family: var(--police-titre); font-size: 280px; }
+@media (max-width: 48rem) {
+
+    .construction text {
+        font-size: 300px;
+    }
+
+    .construction-track {
+        transform: translateY(30vh);
+    }
+
+}
+
+/* Ouvriers : au premier plan. Ils « tombent » vers le bas au défilement :
+   --progres (0 → 1) et --chute (en px) sont calculées par main.js. */
+.worker-area {
+  bottom: var(--bas-ouvriers, 6px);
+  z-index: 100;
+  transform: translateY(calc(var(--chute, 0px) * (var(--progres, 0) - 1)));
+}
+.worker { display: block; width: 100%; }
+
+
+/* ---------- 5. EFFET MIROIR (ordinateur) ----------
+   main.js copie les trois calques dans deux « reflets » sur les côtés.
+   Ils sont retournés (miroir), flous et un peu transparents. */
+.reflet {
+  --l: 100%;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  width: calc((100vw - min(100vw, var(--colonne-max))) / 2);
+  overflow: hidden;
+  transform: scaleX(-1);       /* miroir */
+  filter: blur(14px);
+  opacity: .6;
+  pointer-events: none;
+}
+.reflet--gauche { left: 0; }
+.reflet--droite { right: 0; }
+
+@media (max-width: 32rem) { .reflet { display: none; } }
+
+
+/* ---------- 6. PAGE : LOGOS, ORGANISATEUR, TITRE ---------- */
+.page {
+  width: min(100%, var(--colonne-max));
+  margin-inline: auto;
+}
+
+/* Logos et organisateur : défilent avec la page */
+.logos {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1rem;
+  padding: 1rem 1rem 0;
+}
+.logos img { height: 1.8rem; width: auto; max-width: none; }
+
+.organizer {
+  position: relative;
+  z-index: 59;
+  margin: .75rem 1rem;
+  text-align: center;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+}
+
+/* Titre : collé en haut de l'écran, il rétrécit avec --progres.
+   « scale » ne change pas la place occupée, donc le contenu ne saute pas. */
+.top-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--zone-titre) - 0rem);
+  background-color: var(--fond);
+  background-image: url("../images/paper.webp");
+  background-size: cover;
+  background-blend-mode: var(--papier-fusion);
+  z-index: 50;
+  pointer-events: none;
+}
+.top-mask {
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black 75%,
+      transparent 100%
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      black 75%,
+      transparent 100%
+    );
+}
+.title-area {
+  position: sticky;
+  top: .5rem;
+  z-index: 58;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.title {
+  box-shadow: 0 0 5rem 5rem var(--fond);
+  background-color: var(--fond);
+  opacity: 0.9;
+  width: min(15rem, 72vw);
+  transform-origin: top center;
+  transform: scale(calc(1 - var(--progres, 0) * (1 - var(--echelle-min))));
+}
+
+/* ---------- 7. SECTIONS ---------- */
+main { position: relative; z-index: 40; }
+
+.section { padding: 2.5rem 1rem; }
+.section h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.2rem, 12vw, 3.5rem);
+  text-transform: uppercase;
+}
+
+/* Accueil : la date en bas du premier écran, comme sur l'affiche */
+.accueil {
+  min-height: 60svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1rem 3rem;
+  text-align: center;
+}
+.accueil__date { 
+  margin: 0;
+  font-size: clamp(1.6rem, 8vw, 2.4rem);
+  text-shadow: 0 0 20px var(--fond);
+}
+
+/* Panneau en verre dépoli : infos et programme */
+#infos {
+  margin-top: 100%;
+}
+.panneau {
+  padding: 1rem;
+  color: var(--encre);
+  background: #ffffff45;
+  box-shadow: inset 0 0 60px 40px #ffffff90;
+  border-radius: var(--arrondi);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+          backdrop-filter: blur(14px) saturate(120%);
+}
+
+.infos { display: grid; gap: 1rem; margin: 0; }
+.infos dt { margin-bottom: .4rem; font-family: var(--police-titre); font-size: 1.5rem; text-transform: uppercase; text-align: center; }
+.infos dd { margin: 0; }
+.infos dd.jour { font-style: italic; text-align: center; margin-top: .25rem; }
+
+
+/* ---------- 8. PROGRAMME ---------- */
+#programme { margin-top: 50%; }
+#mercredi { margin-top: 90%;}
+
+.jours-liens { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 2rem; }
+
+.jour__titre {
+  margin-bottom: 1rem;
+  font-size: clamp(1.8rem, 9vw, 2.6rem);
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 0 10px var(--fond);
+}
+.plage { 
+  margin: 1.25rem 0 .75rem;
+  font-style: italic;
+  text-align: center;
+  text-shadow: 0 0 5px var(--fond);
+}
+
+.separateur { margin: 1.5rem 0; text-align: center; }
+.separateur p { margin: 0; text-shadow: 0 0 5px var(--fond);}
+
+.atelier { margin-bottom: 1rem; }
+.atelier__titre { font-size: clamp(1.4rem, 6vw, 1.8rem); text-align: center; }
+.atelier__numero { display: block; font-family: var(--police-texte); font-size: 1rem; }
+.atelier__president { margin: .5rem 0 0; font-style: italic; }
+
+.communications { margin: 1rem 0 0; padding: 0; list-style: none; }
+.communication { padding: .8rem 0; border-top: 2px solid rgb(20 20 31 / .2); }
+.communication__auteur { margin: 0; font-weight: bold; }
+.communication__titre { margin: 0; }
+
+.pause { padding: .5rem 0; border-top: 2px dashed rgb(20 20 31 / .35); font-style: italic; }
+.pause__heure { margin-right: .4rem; font-weight: bold; }
+
+
+/* Organisation */
+section#organisation p {
+  text-align: center;
+}
+.logos--bas { 
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+
+/* ---------- 9. PIED DE PAGE ----------
+   Le bas de page laisse la place des ouvriers, qui restent devant. */
+.pied {
+  position: relative;
+  z-index: 40;
+  padding: 2rem 1rem calc(var(--hauteur-ouvriers, 8rem) + 1.5rem);
+  font-size: .95rem;
+  text-align: center;
+  margin-bottom: 40%;
+}
+.signature {
+  border-top : 2px solid var(--texte);
+  padding-top: .5rem;
+}
+
+
+/* ---------- 10. ACCESSIBILITÉ ---------- */
+.lien-evitement { position: absolute; left: -999px; }
+.lien-evitement:focus { left: 1rem; top: 1rem; z-index: 70; padding: .5rem 1rem; background: #fff; color: var(--encre); }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; transition: none; }
+  * { transition: none !important; }
+}
