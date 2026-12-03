@@ -122,12 +122,12 @@ h1, h2, h3, h4 {
 .teinte { isolation: isolate; }
 .teinte img { display: block; width: 100%; mix-blend-mode: multiply; }
 
-.masque--framespa { --masque: url("../images/framespa-mono.svg"); }
-.masque--ut2j     { --masque: url("../images/ut2j-mono.svg"); }
-.masque--plh      { --masque: url("../images/plh-mono.svg"); }
-.masque--titre    { --masque: url("../images/titre-histoires-en.svg"); display: block; }
+.masque--framespa { --masque: url("images/framespa-mono.svg"); }
+.masque--ut2j     { --masque: url("images/ut2j-mono.svg"); }
+.masque--plh      { --masque: url("images/plh-mono.svg"); }
+.masque--titre    { --masque: url("images/titre-histoires-en.svg"); display: block; }
 .masque--titre img { width: 100%; }
-.teinte--babel    { --masque: url("../images/babel.webp"); }
+.teinte--babel    { --masque: url("images/babel.webp"); }
 
 .masque--logo { display: inline-block; }
 .masque--logo img { height: 2.2rem; width: auto; max-width: none; }
